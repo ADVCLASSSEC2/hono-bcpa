@@ -1,5 +1,5 @@
 {
-  "name": "hono-bcpa",
+  "name": "my-app",
   "scripts": {
     "dev": "bun run --hot src/index.ts"
   },
