@@ -5,15 +5,10 @@ const app = new Hono();
 const users = [];
 let idCounter = 0;
 
-const sanitize = (user) => {
-  const { password, ...publicUser } = user;
-  return publicUser;
-};
-
 app.get("/", (c) => c.text("Hello Hono!"));
 
 app.get("/users", (c) => {
-  return c.json(users.map(sanitize));
+  return c.json(users);
 });
 
 app.get("/users/:id", (c) => {
@@ -21,7 +16,7 @@ app.get("/users/:id", (c) => {
   const user = users.find((u) => u.id === id);
 
   if (!user) return c.json({ error: "User not found" }, 404);
-  return c.json(sanitize(user));
+  return c.json(user);
 });
 
 app.post("/signup", async (c) => {
@@ -34,7 +29,7 @@ app.post("/signup", async (c) => {
   const newUser = { id: ++idCounter, name, email, password };
   users.push(newUser);
 
-  return c.json(sanitize(newUser), 201);
+  return c.json(newUser, 201);
 });
 
 app.post("/signin", async (c) => {
@@ -47,7 +42,7 @@ app.post("/signin", async (c) => {
 
   return c.json({
     message: "Login successful",
-    user: sanitize(user),
+    user: user,
   });
 });
 
